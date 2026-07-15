@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  background: linear-gradient(90deg, #62cff4 0%, #ffffff 35%, #62cff4 100%);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(90deg, #62cff4 0%, #ffffff 35%, #62cff4 100%);
+  background-attachment: fixed;
+  cursor: none;
+}
+
+/* Custom cursor elements */
+.custom-cursor-dot,
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  z-index: 9999;
+}
+
+.custom-cursor-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2f855a;
+  box-shadow: 0 0 0 6px rgba(47,133,90,0.08);
+  transition: transform 60ms linear, background 180ms ease;
+}
+
+.custom-cursor-ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid rgba(47,133,90,0.22);
+  transition: transform 120ms ease, opacity 180ms ease, border-color 180ms ease;
+}
+
+@keyframes cursorRingPulse {
+  0% { box-shadow: 0 0 0 0 rgba(47,133,90,0.06); }
+  70% { box-shadow: 0 0 0 18px rgba(47,133,90,0); }
+  100% { box-shadow: 0 0 0 0 rgba(47,133,90,0); }
+}
+
+.custom-cursor-ring { animation: cursorRingPulse 2.2s infinite; }
+
+.cursor-hover { transform: translate3d(-50%, -50%, 0) scale(1.6) !important; background: #1f6f45 !important; }
+.cursor-hover-ring { transform: translate3d(-50%, -50%, 0) scale(1.15) !important; border-color: rgba(47,133,90,0.5) !important; }
