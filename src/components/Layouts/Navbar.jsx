@@ -1,10 +1,12 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from '../../contexts/CartContext'
+import { useAuth } from '../../contexts/AuthContext'
 import logo from '../../assets/images/ResinLogo.png'
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false)
   const { cartCount } = useCart()
+  const { isLoggedIn, user, logout } = useAuth()
 
   return (
     <header className='fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-sm'>
@@ -33,8 +35,19 @@ const Navbar = () => {
               </span>
             )}
           </Link>
-          <Link to='/signin' className='rounded-full border border-white/30 bg-white/10 px-4 py-2 transition hover:bg-white/20'>Sign In</Link>
-          <Link to='/signup' className='rounded-full border border-white/30 bg-white/10 px-4 py-2 transition hover:bg-white/20'>Sign Up</Link>
+          {isLoggedIn ? (
+            <>
+              <Link to='/profile' className='inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-sm text-white transition hover:bg-white/20'>
+                {user?.name?.split(' ').map((part) => part[0]).join('') || 'U'}
+              </Link>
+              <button onClick={logout} className='rounded-full border border-white/30 bg-white/10 px-4 py-2 transition hover:bg-white/20'>Logout</button>
+            </>
+          ) : (
+            <>
+              <Link to='/signin' className='rounded-full border border-white/30 bg-white/10 px-4 py-2 transition hover:bg-white/20'>Sign In</Link>
+              <Link to='/signup' className='rounded-full border border-white/30 bg-white/10 px-4 py-2 transition hover:bg-white/20'>Sign Up</Link>
+            </>
+          )}
         </div>
 
         <button
@@ -57,8 +70,17 @@ const Navbar = () => {
             <Link to='/shop' onClick={() => setMenuOpen(false)}>Shop</Link>
           </nav>
           <div className='mt-4 flex flex-col gap-3'>
-            <Link to='/signin' onClick={() => setMenuOpen(false)} className='rounded-full border border-white/30 bg-white/10 px-5 py-3 text-white transition hover:bg-white/20 text-center'>Sign In</Link>
-            <Link to='/signup' onClick={() => setMenuOpen(false)} className='rounded-full border border-white/30 bg-white px-5 py-3 text-black transition hover:bg-white/90 text-center'>Sign Up</Link>
+            {isLoggedIn ? (
+              <>
+                <Link to='/profile' onClick={() => setMenuOpen(false)} className='rounded-full border border-white/30 bg-white/10 px-5 py-3 text-white transition hover:bg-white/20 text-center'>Profile</Link>
+                <button onClick={() => { logout(); setMenuOpen(false) }} className='rounded-full border border-white/30 bg-white/10 px-5 py-3 text-white transition hover:bg-white/20 text-center'>Logout</button>
+              </>
+            ) : (
+              <>
+                <Link to='/signin' onClick={() => setMenuOpen(false)} className='rounded-full border border-white/30 bg-white/10 px-5 py-3 text-white transition hover:bg-white/20 text-center'>Sign In</Link>
+                <Link to='/signup' onClick={() => setMenuOpen(false)} className='rounded-full border border-white/30 bg-white px-5 py-3 text-black transition hover:bg-white/90 text-center'>Sign Up</Link>
+              </>
+            )}
           </div>
         </div>
       )}

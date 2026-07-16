@@ -1,12 +1,18 @@
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { useAuth } from '../../contexts/AuthContext'
 
 const SignIn = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+
+  const { login } = useAuth()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const from = location.state?.from?.pathname || '/'
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -18,8 +24,8 @@ const SignIn = () => {
     setLoading(true)
     setTimeout(() => {
       setLoading(false)
-      // fake success
-      alert('Signed in (demo)')
+      login({ name: 'Ayesha Khan', email })
+      navigate(from, { replace: true })
     }, 900)
   }
 
