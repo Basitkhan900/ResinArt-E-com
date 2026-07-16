@@ -37,7 +37,7 @@ const Profile = () => {
                 className="mx-auto h-28 w-28 rounded-full object-cover shadow-xl"
               />
               <span className="absolute bottom-0 right-0 inline-flex h-9 w-9 items-center justify-center rounded-full bg-cyan-600 text-white shadow-lg">
-                ✎
+                Edit ✎
               </span>
             </div>
             <div>
