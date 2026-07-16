@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import img from '../assets/images/Pro.jpg'
+// import img from '../assets/images/Pro.jpg'
 const Profile = () => {
   const user = {
     name: 'Basit Khan',
@@ -32,7 +32,7 @@ const Profile = () => {
           <div className="mb-10 flex flex-col items-center justify-center gap-4 text-center">
             <div className="relative">
               <img
-                src={img}
+                src="https://pngtree.com/free-png-vectors/profile-picture"
                 alt="Profile"
                 className="mx-auto h-28 w-28 rounded-full object-cover shadow-xl"
               />
